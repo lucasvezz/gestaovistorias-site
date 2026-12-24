@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible{outline:3px solid var(--teal);outline-offset:5px;border-radius:4px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff;border-radius:4px}
 img{max-width:100%}
 .wrap{width:min(1140px,calc(100% - 44px));margin-inline:auto}
 .nav{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -42,15 +42,15 @@ h1 .highlight{color:#8eefd9}
 .preview-header .tag{color:#147f68;background:#e7f9f1;border-radius:100px;padding:5px 9px;font-size:10px}
 .preview-main{background:#f5f8fc;border-radius:13px;padding:19px;color:#203953}
 .preview-heading{font-size:23px;font-weight:850;letter-spacing:-.7px;margin:0}
-.preview-desc{font-size:11px;color:#7790a8;margin:4px 0 18px}
+.preview-desc{font-size:11px;color:var(--muted);margin:4px 0 18px}
 .preview-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .preview-stat{background:#fff;border:1px solid #e7eef4;padding:13px;border-radius:11px}
-.preview-stat span{display:block;font-size:10px;color:#6e8298}
+.preview-stat span{display:block;font-size:10px;color:var(--muted)}
 .preview-stat strong{display:block;font-size:23px;line-height:1.4;letter-spacing:-1px;color:#153858}
 .preview-subhead{font-size:11px;font-weight:850;letter-spacing:.3px;margin:19px 0 9px}
 .preview-line{display:flex;justify-content:space-between;gap:8px;background:white;border:1px solid #e8eef4;border-radius:10px;padding:11px;margin-top:8px;font-size:11px;color:#2d4661}
 .preview-line .dot{height:8px;width:8px;background:#3ebba4;border-radius:50%;display:inline-block;margin-right:5px}
-.preview-line .pale{color:#8da0ae}
+.preview-line .pale{color:var(--muted)}
 .section{padding:92px 0}
 .section.soft{background:var(--pale)}
 .section-head{max-width:710px;margin:0 0 36px}
@@ -99,3 +99,9 @@ h2{font-size:clamp(29px,3.5vw,44px);letter-spacing:-1.6px;line-height:1.18;margi
   .hero-grid>*{min-width:0}
   .legal-page,.footer-grid,.hero h1{overflow-wrap:anywhere}
 }
+
+/* Accessible keyboard navigation and long text on narrow screens. */
+.skip-link{position:absolute;top:12px;left:12px;z-index:10;transform:translateY(-200%);padding:12px 18px;background:#fff;color:var(--navy);font-weight:800;border-radius:8px}
+.skip-link:focus{transform:translateY(0)}
+.legal-page code,.footer-bottom{overflow-wrap:anywhere}
+@media(max-width:480px){.hero-grid,.preview-stats,.features,.note-list{grid-template-columns:minmax(0,1fr)}.hero-actions .button{white-space:normal;text-align:center}.preview-line{flex-wrap:wrap}.preview-header{flex-wrap:wrap}}
